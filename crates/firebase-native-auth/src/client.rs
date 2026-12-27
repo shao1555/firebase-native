@@ -82,7 +82,7 @@ fn http_client() -> reqwest::Client {
 /// the choice independent of which providers the dependency
 /// graph happens to enable).
 fn tls_client_config() -> rustls::ClientConfig {
-    let provider = std::sync::Arc::new(rustls::crypto::ring::default_provider());
+    let provider = std::sync::Arc::new(rustls::crypto::aws_lc_rs::default_provider());
     let verifier = rustls_platform_verifier::Verifier::new(provider.clone())
         .expect("platform certificate verifier unavailable");
     rustls::ClientConfig::builder_with_provider(provider)

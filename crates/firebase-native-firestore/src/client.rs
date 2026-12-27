@@ -1387,7 +1387,7 @@ const KEEP_ALIVE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(2
 /// providers the dependency graph enables), offering only
 /// the `h2` ALPN, as gRPC requires.
 fn tls_client_config() -> Result<std::sync::Arc<rustls::ClientConfig>> {
-    let provider = std::sync::Arc::new(rustls::crypto::ring::default_provider());
+    let provider = std::sync::Arc::new(rustls::crypto::aws_lc_rs::default_provider());
     let verifier = rustls_platform_verifier::Verifier::new(provider.clone())
         .map_err(|err| Error::Other(format!("platform certificate verifier: {err}")))?;
     let mut config = rustls::ClientConfig::builder_with_provider(provider)
@@ -1424,7 +1424,7 @@ pub(crate) async fn build_channel(endpoint_str: &str) -> Result<Channel> {
     // provider, so rustls cannot pick one automatically; select
     // ring as the process default before any TLS config is built
     // (a no-op when a default was already installed).
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     let endpoint = Endpoint::from_shared(endpoint_str.to_string())
         .map_err(|err| Error::Other(format!("invalid endpoint: {err}")))?
         .connect_timeout(CONNECT_TIMEOUT)
