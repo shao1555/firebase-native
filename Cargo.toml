@@ -38,4 +38,4 @@ rustls = { version = "0.23", features = ["aws_lc_rs"] }
 rustls-platform-verifier = "0.6"
 tokio-rustls = "0.26"
 tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
-tonic = { version = "0.12" }
+tonic = { version = "0.14" }
